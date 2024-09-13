@@ -1,8 +1,10 @@
 The overarching goal is to never have a build issue in `main`, since we will always be working in branches and PR’s, and the build in main currently works! However, don't worry if there is accidentally a push into `main` that does mess up the build, we can fix it immediately by reverting that last commit and taking our time to redo it with the right docs
 
-**1. Branch from main with either the GitHub site feature or the command line. To do this in the command line, first pull updates from main with git pull origin main then git checkout -b new-branch-name main and you’ll be switched into the new branch automatically.**
+**1. Branch from main with either the GitHub site feature or the command line.**
 
-- Of course, you can also branch from a branch if you want. For example you can branch from cohen-plot-resource simply by switching into that branch in the command line with git checkout cohen-plot-resource then pulling updates from the remote of that branch, then run `git checkout -b new-branch-name cohen-plot-resource`
+- To do this in the command line, first pull updates from main with `git pull origin main`, then `git checkout -b new-branch-name main` and you’ll be switched into the new branch automatically.
+
+- Of course, you can also branch from a branch if you want. For example you can branch from `cohen-plot-resource` simply by switching into that branch in the command line with `git checkout cohen-plot-resource` then `pull` updates from the remote of that branch, then run `git checkout -b new-branch-name cohen-plot-resource`
 
 - A side note: If you have edited & unstaged files in your current branch, a branch switch (`checkout`) will be unsuccessful. So you can run `git stash` which takes a snapshot of that branch’s unstaged file changes and gives you a “code” (a short string) that you can write down to use later to `pop` your file changes back into that branch when you return to it. If you never `pop` it doesn’t matter, those stashed changes will not be a hinderance on anything.
 
