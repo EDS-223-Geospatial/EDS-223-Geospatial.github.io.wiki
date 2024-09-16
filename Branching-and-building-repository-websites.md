@@ -10,10 +10,11 @@ The overarching goal is to never have a build issue in `main`, since we will alw
 
 **2. Make changes to your new branch and build the site in your branch.**
 
-**3. If the build works, push all files to your branch, including the docs . If your build fails, resolve the build conflict _before pushing_ any `docs`**
+**3. If the build works, push all files to your branch, including the `docs`. If your build fails, resolve the build conflict _before pushing_ any `docs`.**
 
-**4. Make a PR into `main` in the GitHub site or the command line.** (or a PR into whatever your base branch is, if it’s not main).
-- If working in the command line, remember pull changes from the remote `main` into local `main` before running the `merge` command from your branch.
+**4. Pull changes from `main` into your branch. This can be done as a new PR on GitHub or in the command line. Rebuild the site and commit  and push any new or edited files to your branch.** 
 
-**5. If there are conflicts with the build docs then you may have to resolve it in the terminal (GitHub will note this in the PR if it is the case).**
-- For example, consider a situation where a branch is initially created from a commit of `main` that didn’t successfully build. After the branch is created, you make changes to documents and then attempt to merge `main`'s recent changes back into this branch. Since the initial branching, `main` had been updated in several ways and can now successfully build. This results in many merge conflicts between the "broken" `docs` dir of the branch and the "working" `docs` in `main`. A resolution for the merge conflict is to accept _all_ `docs` from `main` with the command `git merge -Xtheirs main`. Then you have to add and commit all the new docs you just accepted from the main branch, so `git add .` then `git commit -m "pulled docs from main"` then `git push origin branch-name` and the merge will be executed.
+**5. Make a PR into `main` in the GitHub site or the command line.**
+
+**6. If there are conflicts with the build docs then you may have to resolve it in the terminal (GitHub will note this in the PR if it is the case).**
+- Example of a conflict: consider a situation where a branch is initially created from a commit of `main`. After the branch is created, you make changes to documents, build the site, and then attempt to merge `main`'s recent changes back into this branch. Since the initial branching, `main` had been updated in several ways and was rebuilt. This results in merge conflicts between the `docs` dir. A resolution for the merge conflict is to accept _all_ `docs` from `main` with the command `git merge -Xtheirs main`. Then you have to add and commit all the new docs you just accepted from the main branch, so `git add .` then `git commit -m "pulled docs from main"` then `git push origin branch-name` and the merge will be executed.
