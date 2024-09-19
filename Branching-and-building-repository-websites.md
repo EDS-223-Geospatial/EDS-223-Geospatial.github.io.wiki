@@ -16,7 +16,7 @@ The overarching goal is to never have a build issue in `main`, since we will alw
 
 **5. Make a PR into `main` in the GitHub site or the command line.**
 
-**6. If there are conflicts with the build docs then you may have to resolve it in the terminal (GitHub will note this in the PR if it is the case).**
+During either of the PR's (from `main` to your branch, or from your branch into `main`), if there are conflicts with the build `docs` then you may have to resolve it in the terminal (GitHub will note this in the PR if it is the case).
 
 
 ## Example of merge conflict resolution in the command line
