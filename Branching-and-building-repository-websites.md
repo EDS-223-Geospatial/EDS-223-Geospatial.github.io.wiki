@@ -27,4 +27,4 @@ A resolution for the merge conflict is to accept _all conflicting_ `docs` from `
 
 Following this step, add and commit all the new docs you just accepted from the main branch, so `git add .` then `git commit -m "pulled docs from main"` then `git push origin branch-name` and the merge will be executed. Even if the PR was made on the site already, the merge command in the terminal makes the connection that these are the same action in order to close that PR. Pretty cool!
 
-At this point, you have a beautifully merged branch that has all updates from `main`. As a final step, build your website in your branch and add, commit, and push those new `docs`. Done!
+At this point, you have a beautifully merged branch that has all updates from `main`. As a final step, build your website in your branch and add, commit, and push those new `docs`. This rebuilds the entire `docs` folder for a clean build, essentially overwriting the few `docs` that you accepted from `main` with the command `git merge -Xtheirs main`.
