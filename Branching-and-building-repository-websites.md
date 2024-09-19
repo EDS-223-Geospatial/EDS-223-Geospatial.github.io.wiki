@@ -17,4 +17,14 @@ The overarching goal is to never have a build issue in `main`, since we will alw
 **5. Make a PR into `main` in the GitHub site or the command line.**
 
 **6. If there are conflicts with the build docs then you may have to resolve it in the terminal (GitHub will note this in the PR if it is the case).**
-- Example of a conflict: consider a situation where a branch is initially created from a commit of `main`. After the branch is created, you make changes to documents, build the site, and then attempt to merge `main`'s recent changes back into this branch. Since the initial branching, `main` had been updated in several ways and was rebuilt. This results in merge conflicts between the `docs` dir. A resolution for the merge conflict is to accept _all conflicting_ `docs` from `main` with the command `git merge -Xtheirs main`. The option `-X` is short for [--strategy-option](https://git-scm.com/docs/git-merge#Documentation/git-merge.txt---strategy-optionltoptiongt). This command still merges the branches "normally", accepting changes from _both_ branches when there is _no merge conflict_ for the files. It only overrides the changes in the branch with `theirs` (for example, `main`) when there is a conflict. Following this step, add and commit all the new docs you just accepted from the main branch, so `git add .` then `git commit -m "pulled docs from main"` then `git push origin branch-name` and the merge will be executed.
+
+
+## Example of merge conflict resolution in the command line
+
+Consider a situation where a branch is initially created from a commit of `main`. After the branch is created, you make changes to documents, build the site, and then attempt to merge `main`'s recent changes back into this branch. Since the initial branching, `main` had been updated in several ways and was rebuilt. This results in merge conflicts between the `docs` dir.
+
+A resolution for the merge conflict is to accept _all conflicting_ `docs` from `main` with the command `git merge -Xtheirs main`. The option `-X` is short for [--strategy-option](https://git-scm.com/docs/git-merge#Documentation/git-merge.txt---strategy-optionltoptiongt). This command still merges the branches "normally", accepting changes from _both_ branches when there is _no merge conflict_ for the files. It only overrides the changes in the branch with `theirs` (for example, `main`) when there is a conflict.
+
+Following this step, add and commit all the new docs you just accepted from the main branch, so `git add .` then `git commit -m "pulled docs from main"` then `git push origin branch-name` and the merge will be executed. Even if the PR was made on the site already, the merge command in the terminal makes the connection that these are the same action in order to close that PR. Pretty cool!
+
+At this point, you have a beautifully merged branch that has all updates from `main`. As a final step, build your website in your branch and add, commit, and push those new `docs`. Done!
